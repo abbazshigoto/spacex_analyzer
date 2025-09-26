@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpaceX Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        /* Body background */
+        body {
+            background-image: url(https://images.unsplash.com/photo-1517976384346-3136801d605d?q=80&w=2012&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Glass effect button */
+        .btn-black {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-black:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+        }
+
+        /* Glass container for forms and tables */
+        .glass-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Glass table */
+        .glass-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            overflow: hidden;
+        }
+
+        .glass-table th,
+        .glass-table td {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 15px;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-table th {
+            background: rgba(255, 255, 255, 0.15);
+            font-weight: bold;
+        }
+
+        /* Glass form input */
+        .glass-form input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 10px;
+            padding: 10px;
+            color: white;
+        }
+
+        .glass-form label {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header with logo and Home button -->
+    <div class="container-fluid mt-3">
+        <div class="d-flex justify-content-between align-items-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/SpaceX_Logo_Black.png" height="70" />
+            <a href="/" class="btn btn-black">Home</a>
+        </div>
+    </div>
+
+    <!-- Flight Number Form -->
+    <div class="container my-4 glass-container glass-form">
+        <h2>Launch Data</h2>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="flight_number" class="form-label">Enter the flight number</label>
+                <input type="number" class="form-control" id="flight_number" name="flight_number" required />
+            </div>
+            <button type="submit" class="btn btn-black">Enter</button>
+        </form>
+    </div>
+
+    <!-- Launch Details Table -->
+    <div class="container my-4 glass-container">
+        <h2>Launch Details</h2>
+        <table class="glass-table">
+            <tbody>
+                <tr>
+                    <th scope="row">Flight ID</th>
+                    <td>{{ launch_data['flight_number'] if launch_data else 'N/A' }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Flight Name</th>
+                    <td>{{ launch_data['name'] if launch_data else 'N/A' }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Success</th>
+                    <td>{{ 'Yes' if launch_data and launch_data['success'] else 'No' if launch_data else 'N/A' }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Date</th>
+                    <td>{{ launch_data['date_utc'] if launch_data else 'N/A' }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Payloads</th>
+                    <td>{{ launch_data['payloads'] if launch_data else 'N/A' }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
